@@ -155,7 +155,7 @@ def set_process_callback(callback):
 def start_server():
     """Menjalankan server FastAPI menggunakan uvicorn."""
     host = os.getenv("STREAM_HOST", "0.0.0.0")
-    port = int(os.getenv("STREAM_PORT", "8000"))
+    port = int(os.getenv("PORT") or os.getenv("STREAM_PORT") or "8000")
     print(f"\n🌐 Memulai Stream Server di http://{host}:{port}/video_feed")
     print(f"   WebSocket endpoint: ws://{host}:{port}/ws/camera")
     uvicorn.run(app, host=host, port=port, log_level="error")
